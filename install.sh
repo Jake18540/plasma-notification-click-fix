@@ -18,6 +18,7 @@ install -m 644 "$HERE/kwin-activate-template.js" "$DEST/kwin-activate-template.j
 install -m 644 "$HERE/README.md" "$DEST/README.md"
 install -m 644 "$HERE/README.en.md" "$DEST/README.en.md"
 install -m 644 "$HERE/LICENSE" "$DEST/LICENSE"
+install -m 644 "$HERE/CHANGELOG.md" "$DEST/CHANGELOG.md"
 
 cat > "$UNIT_DIR/notif-click-fix.service" <<EOF
 [Unit]

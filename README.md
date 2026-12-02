@@ -2,6 +2,11 @@
 
 [English](README.en.md) | 简体中文
 
+[![Release](https://img.shields.io/github/v/release/Jake18540/plasma-notification-click-fix?label=release)](https://github.com/Jake18540/plasma-notification-click-fix/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-KDE%20Plasma%206%20%2F%20Wayland-1f6feb)](#)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](#)
+
 让**所有**应用的通知都像微信一样：点击通知就打开对应的应用界面。
 
 ## 问题
@@ -87,6 +92,10 @@ journalctl --user -u notif-click-fix.service -f
 - 带"内联回复"的通知不做补丁（回复信号会投递给通知持有者，补丁会破坏回复功能），仅做窗口抬升。
 - 标记为 `transient` 的临时/进度类通知不做补丁。
 - 不处理 Plasma 自身的系统通知（音量、电量、锁屏等）。
+
+## 关键词（便于搜索）
+
+KDE Plasma 通知点击没反应、点击通知不打开应用、Plasma 通知点击无效、Wayland 通知无法打开窗口、Electron 通知点击失效、微信通知正常但其他应用不行、KDE bug 405639、KDE bug 508565、notification click does not open app、KDE notification click fix、xdg-activation、NotificationWatcher、KWin scripting、systemd user service、Arch Linux。
 
 ## 卸载
 

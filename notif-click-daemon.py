@@ -52,6 +52,8 @@ import threading
 import time
 from pathlib import Path
 
+__version__ = "1.0.0"
+
 NOTIFICATIONS = "org.freedesktop.Notifications"
 NOTIFICATIONS_PATH = "/org/freedesktop/Notifications"
 WATCHER_BUS_NAME = "org.kde.notifclick"
@@ -600,6 +602,7 @@ class Daemon:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--dry-run", action="store_true", help="report actions without changing anything")
     args = parser.parse_args()
 

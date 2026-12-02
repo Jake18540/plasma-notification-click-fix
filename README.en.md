@@ -1,5 +1,10 @@
 # Notification click fix for KDE Plasma (Wayland)
 
+[![Release](https://img.shields.io/github/v/release/Jake18540/plasma-notification-click-fix?label=release)](https://github.com/Jake18540/plasma-notification-click-fix/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-KDE%20Plasma%206%20%2F%20Wayland-1f6feb)](#)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)](#)
+
 Clicking a notification should open the application that sent it — the way
 WeChat and other well-behaved apps do. On KDE Plasma 6.8 this only works when
 the application attached a `default` action to its notification. Most
@@ -65,6 +70,10 @@ Look for `made #N clickable (app)` and `raised app`.
 - Plasma's own system notifications (volume, battery, ...) are ignored.
 
 Chinese documentation: [README.md](README.md).
+
+## Keywords
+
+KDE Plasma notification click does nothing, clicking notification does not open application, Plasma notification fix, Wayland notification click, Electron notification click not working, KDE bug 405639, KDE bug 508565, xdg-activation, NotificationWatcher, KWin scripting, systemd user service, Arch Linux.
 
 ## License
 
