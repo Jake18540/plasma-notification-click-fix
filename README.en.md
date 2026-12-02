@@ -1,4 +1,4 @@
-# Notification click fix for KDE Plasma (Wayland)
+# KDE Plasma notification click fix: clicking a notification opens the app (Wayland / Electron)
 
 [![Release](https://img.shields.io/github/v/release/Jake18540/plasma-notification-click-fix?label=release)](https://github.com/Jake18540/plasma-notification-click-fix/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -70,6 +70,20 @@ Look for `made #N clickable (app)` and `raised app`.
 - Plasma's own system notifications (volume, battery, ...) are ignored.
 
 Chinese documentation: [README.md](README.md).
+
+## FAQ
+
+**Why do WeChat notifications work but other apps' don't?**
+WeChat attaches a `default` action to its notifications; Plasma turns that into a click event. Most Electron/Chromium apps don't, so the popup is simply dismissed. This tool adds the missing action.
+
+**Does it need root or modify system files?**
+No. It installs a user-level systemd service under `~/.config/systemd/user` and `~/.local/share`.
+
+**Will it break apps that already work?**
+No. Notifications that already carry a `default` action are left untouched; only an extra window raise is attempted on click.
+
+**Why does clicking a just-appeared notification do nothing?**
+Plasma's one-second duplicate guard delays the injected action by about 1.2 s. Wait a moment and click again.
 
 ## Keywords
 

@@ -1,4 +1,4 @@
-# 通知点击修复（KDE Plasma / Wayland）
+# KDE Plasma 通知点击修复：点击通知直接打开应用（Wayland / Electron）
 
 [English](README.en.md) | 简体中文
 
@@ -92,6 +92,20 @@ journalctl --user -u notif-click-fix.service -f
 - 带"内联回复"的通知不做补丁（回复信号会投递给通知持有者，补丁会破坏回复功能），仅做窗口抬升。
 - 标记为 `transient` 的临时/进度类通知不做补丁。
 - 不处理 Plasma 自身的系统通知（音量、电量、锁屏等）。
+
+## 常见问题
+
+**为什么微信通知能打开，其他应用不行？**
+微信给通知带了 `default` 动作，Plasma 会把它转成点击事件；多数 Electron/Chromium 应用没带，弹窗被直接关掉。本工具会给这类通知补上动作。
+
+**需要 root 吗？会改系统文件吗？**
+不需要，也不会。只安装一个用户级 systemd 服务到 `~/.config/systemd/user` 和 `~/.local/share`。
+
+**会影响原本正常的应用吗？**
+不会。已经带 `default` 动作的通知不被修改，只在点击时额外兜底抬升窗口。
+
+**为什么刚弹出的通知马上点没反应？**
+Plasma 有"1 秒内相似通知"去重限制，补动作要等约 1.2 秒才能生效。稍等片刻再点即可。
 
 ## 关键词（便于搜索）
 
